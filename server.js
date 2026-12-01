@@ -133,17 +133,33 @@ const server = http.createServer(async (req, res) => {
       author: data?.author ?? current.author,
       year: data?.year ?? current.year,
       };
-    if (!isValidBook(book)) {
+      if (!isValidBook(book)) {
       sendJson(res, 400, { error: 'title and author are required' });
+      return;
+      }
+
+      books[index] = book;
+      await saveBooks(books);
+
+      sendJson(res, 200, book);
       return;
     }
 
-    books[index] = book;
-    await saveBooks(books);
+    if(method === 'DELETE' && isBookPath){
+      const books = await loadBooks();
+      const index = books.findIndex((b) => b.id === id);
+      if(index === -1){
+        sendJson(res, 404, { error: 'Book not found' });
+        return;
+      }
+      books.splice(index, 1);
+      await saveBooks(books);
 
-    sendJson(res, 200, book);
-    return;
-  }
+      res.statusCode = 204;
+      res.end();
+      return;
+    }
+  
 
     sendJson(res, 404, { error: 'Route not found' });
   } catch (err) {
