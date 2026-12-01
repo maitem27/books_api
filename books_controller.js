@@ -75,8 +75,8 @@ export async function listBooks(req, res){
     if(q){
         books = books.filter((b) => b.title.toLowerCase().includes(q.toLowerCase()));
     }
-    if(author){
-        books = books.filter((b) => b.author.toLowerCase().includes(author.toLowercase()));
+    if (author) {
+    books = books.filter((b) => b.author.toLowerCase().includes(author.toLowerCase()));
     }
 
     if(from){
