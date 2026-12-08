@@ -1,6 +1,5 @@
 import http from 'node:http';
-import { loadBooks, saveBooks } from './books.js';
-import { HttpError, readJson, sendJson} from './http.js';
+import { HttpError, sendJson} from './http.js';
 import { getBook, replaceBook, updateBook, deleteBook, listBooks, createBook } from './books_controller.js';
 const port = process.env.PORT ?? 3000;
 
@@ -32,14 +31,6 @@ function matchPath(pattern, pathname) {
   return params;
 }
 
-
-function isNonEmptyString(value) {
-  return typeof value === 'string' && value.trim() !== '';
-}
-
-function isValidBook(book){
-  return isNonEmptyString(book?.title) && isNonEmptyString(book?.author);
-}
 
 const server = http.createServer(async (req, res) => {
   const { pathname, searchParams } = new URL(req.url, 'http://localhost');
